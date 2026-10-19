@@ -1,0 +1,280 @@
+{
+  "irVersion": 1,
+  "name": "R15VictoryCheerVisualTest",
+  "rig": "R15",
+  "loop": false,
+  "keyframes": [
+    {
+      "time": 0,
+      "pose": {}
+    },
+    {
+      "time": 0.45,
+      "pose": {
+        "LeftShoulder": [
+          0,
+          0,
+          0.25
+        ],
+        "RightShoulder": [
+          0,
+          0,
+          -0.25
+        ],
+        "LeftElbow": [
+          0.1,
+          0,
+          0
+        ],
+        "RightElbow": [
+          0.1,
+          0,
+          0
+        ],
+        "Waist": [
+          -0.06,
+          0,
+          0
+        ],
+        "Neck": [
+          -0.05,
+          0,
+          0
+        ],
+        "LeftHip": [
+          0.1,
+          0,
+          0
+        ],
+        "RightHip": [
+          0.1,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.2,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.2,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.1,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1,
+      "pose": {
+        "LeftShoulder": [
+          0,
+          0,
+          -2.55
+        ],
+        "RightShoulder": [
+          0,
+          0,
+          2.55
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          0
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0
+        ],
+        "Waist": [
+          0.08,
+          0,
+          0
+        ],
+        "Neck": [
+          0.18,
+          0,
+          0
+        ],
+        "LeftHip": [
+          0.25,
+          0,
+          0
+        ],
+        "RightHip": [
+          0.25,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.5,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.5,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.25,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.25,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.7,
+      "pose": {
+        "LeftShoulder": [
+          0,
+          0,
+          -2.55
+        ],
+        "RightShoulder": [
+          0,
+          0,
+          2.55
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          0
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0
+        ],
+        "Waist": [
+          0.08,
+          0,
+          0
+        ],
+        "Neck": [
+          0.18,
+          0,
+          0
+        ],
+        "LeftHip": [
+          0.25,
+          0,
+          0
+        ],
+        "RightHip": [
+          0.25,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.5,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.5,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.25,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.25,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 2.4,
+      "pose": {
+        "LeftShoulder": [
+          0,
+          0,
+          -0.9
+        ],
+        "RightShoulder": [
+          0,
+          0,
+          0.9
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          0.1
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0.1
+        ],
+        "Waist": [
+          -0.02,
+          0,
+          0
+        ],
+        "Neck": [
+          0.05,
+          0,
+          0
+        ],
+        "LeftHip": [
+          0.1,
+          0,
+          0
+        ],
+        "RightHip": [
+          0.1,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.2,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.2,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.1,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.1,
+          0,
+          0
+        ]
+      },
+      "easing": {
+        "style": "Cubic",
+        "direction": "Out"
+      }
+    },
+    {
+      "time": 3.2,
+      "pose": {}
+    }
+  ]
+}

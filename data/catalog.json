@@ -1,0 +1,133 @@
+{
+  "RightHandWave": {
+    "action": "wave greeting",
+    "tags": ["wave", "waving", "greet", "greeting", "hello", "gesture", "hand", "arm", "emote", "npc", "one-shot"],
+    "source": "Authored fixture in src/clips.js (AnimHarness); no third-party motion.",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["right arm only", "2.6 s one-shot that ends at the rig rest pose"]
+  },
+  "RightHandSalute": {
+    "action": "salute greeting",
+    "tags": ["salute", "greet", "greeting", "respect", "gesture", "hand", "arm", "emote", "npc", "one-shot"],
+    "source": "Authored fixture in src/clips.js (AnimHarness); no third-party motion.",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["right arm only", "2.7 s one-shot that ends at the rig rest pose"]
+  },
+  "R15HeadNod": {
+    "action": "head nod",
+    "tags": ["nod", "head", "yes", "acknowledge", "gesture", "emote", "one-shot"],
+    "source": "Authored through the AnimHarness MCP tools (Day 8); no third-party motion.",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["head only", "1.4 s one-shot that ends at the rig rest pose"]
+  },
+  "R15VictoryCheer": {
+    "action": "victory celebration cheer",
+    "tags": ["cheer", "victory", "celebrate", "celebration", "happy", "emote", "full-body", "one-shot"],
+    "source": "Authored fixture in src/clips.js (AnimHarness); no third-party motion.",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["3.2 s one-shot that ends at the rig rest pose", "no root motion: the character stays in place"]
+  },
+  "R15Crouch": {
+    "action": "crouch duck cover",
+    "tags": ["crouch", "crouching", "duck", "squat", "low", "cover", "full-body", "one-shot"],
+    "source": "Authored fixture in src/clips.js (AnimHarness); no third-party motion.",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["2.8 s one-shot that ends at the rig rest pose", "feet drift 0.06 studs forward during the crouch", "no root motion"]
+  },
+  "R15WalkMocap": {
+    "action": "walk locomotion",
+    "tags": ["walk", "walking", "locomotion", "loop", "looping", "mocap", "cmu", "full-body", "travel", "move"],
+    "travelSpeedStudsPerSec": 2.5,
+    "source": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), subject 02 trial 02_01 (02.asf + 02_01.amc, 120 Hz), retargeted by scripts/mocapToClip.js; byte-reproducible from the source files.",
+    "license": "CMU mocap data: free for all uses including inside commercially sold products; the data itself may not be resold directly, even in converted form. Attribution requested by the project owner: \"This animation was created using data from mocap.cs.cmu.edu.\" See data/mocap/README.md.",
+    "limitations": [
+      "in-place clip: the game moves the character, about 2.5 studs/s matches the stance-foot speed",
+      "stance foot hovers 0.07-0.14 studs mid-stance: no foot locking or IK",
+      "one near-floor swing key (right foot just after toe-off) reaches 0.015 studs",
+      "R15's foot is a rigid one-stud box",
+      "copies generated before Phase 6B carry a ~6 deg leg / ~50 deg arm calibration error (see backups/)"
+    ]
+  },
+  "R15WalkMocapClear": {
+    "action": "walk locomotion",
+    "tags": ["walk", "walking", "locomotion", "loop", "looping", "mocap", "cmu", "full-body", "travel", "move", "corrected", "clearance"],
+    "travelSpeedStudsPerSec": 2.5,
+    "source": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), subject 02 trial 02_01, retargeted by scripts/mocapToClip.js plus the swing-foot clearance pass (clearSwingFeet in src/retarget.js); byte-reproducible from the source files.",
+    "license": "CMU mocap data: free for all uses including inside commercially sold products; the data itself may not be resold directly, even in converted form. Attribution requested by the project owner: \"This animation was created using data from mocap.cs.cmu.edu.\" See data/mocap/README.md.",
+    "limitations": [
+      "in-place clip: the game moves the character, about 2.5 studs/s matches the stance-foot speed",
+      "stance foot hovers 0.07-0.14 studs mid-stance: no foot locking or IK",
+      "the swing ankle is rotated 10 deg toe-up at one key, a small deliberate deviation from the source foot pitch",
+      "R15's foot is a rigid one-stud box"
+    ]
+  },
+  "R15WalkMocap0202": {
+    "action": "walk locomotion",
+    "tags": ["walk", "walking", "locomotion", "loop", "looping", "mocap", "cmu", "full-body", "travel", "move"],
+    "source": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), subject 02 trial 02_02 (02.asf + 02_02.amc, 120 Hz), retargeted by scripts/mocapToClip.js; byte-reproducible from the source files.",
+    "license": "CMU mocap data: free for all uses including inside commercially sold products; the data itself may not be resold directly, even in converted form. Attribution requested by the project owner: \"This animation was created using data from mocap.cs.cmu.edu.\" See data/mocap/README.md.",
+    "limitations": [
+      "not verified in Studio: converted to prove the pipeline handles more than one recording",
+      "the stance heel dips up to 0.10 studs below the floor at the stride boundary: no foot locking or IK",
+      "stance foot hovers up to 0.14 studs at other times",
+      "travel speed not measured; the game must move the character to match the 1.0083 s stride",
+      "in-place clip: no root motion",
+      "stride closure 5.8 deg, at the top of the range the stride picker accepts"
+    ]
+  },
+  "R15WalkMocap0202Clear": {
+    "action": "walk locomotion",
+    "tags": ["walk", "walking", "locomotion", "loop", "looping", "mocap", "cmu", "full-body", "travel", "move", "corrected", "clearance"],
+    "source": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), subject 02 trial 02_02, retargeted by scripts/mocapToClip.js plus the swing-foot clearance pass (clearSwingFeet in src/retarget.js); byte-reproducible from the source files.",
+    "license": "CMU mocap data: free for all uses including inside commercially sold products; the data itself may not be resold directly, even in converted form. Attribution requested by the project owner: \"This animation was created using data from mocap.cs.cmu.edu.\" See data/mocap/README.md.",
+    "limitations": [
+      "not verified in Studio: converted to prove the pipeline handles more than one recording",
+      "the stance heel still dips up to 0.10 studs below the floor: the clearance pass only touches swing keys",
+      "the swing ankle is lifted 10 deg at one key and 2 deg at another",
+      "travel speed not measured; the game must move the character to match the 1.0083 s stride",
+      "in-place clip: no root motion"
+    ]
+  },
+  "R15HeadNodDefect": {
+    "action": "head nod test fixture",
+    "tags": ["nod", "head", "test-fixture", "diagnostic", "one-shot"],
+    "source": "Diagnostic copy of R15HeadNod from the Day-10 defect demonstration (MCP-driven quality check).",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["diagnostic fixture, not a shippable animation", "its deliberate defect was patched back, so its poses currently match R15HeadNod"]
+  },
+  "R15VictoryCheerVisualTest": {
+    "action": "victory celebration cheer test fixture",
+    "tags": ["cheer", "victory", "test-fixture", "diagnostic", "one-shot"],
+    "source": "Copy of R15VictoryCheer used for the Day-11 frozen-camera visual study.",
+    "license": "AnimHarness-authored; no third-party motion data involved.",
+    "limitations": ["diagnostic fixture, not a shippable animation", "poses are identical to R15VictoryCheer"]
+  },
+  "R15VictoryAI": {
+    "action": "raise both arms then lower them",
+    "tags": ["arms-up", "raise-arms", "text-to-motion", "generated", "full-body", "one-shot"],
+    "source": "MoMask text-to-motion (EricGuo5513/momask-codes) with the pretrained HumanML3D checkpoints, run on CPU: prompt 'A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position.', seed 10107, 18 time steps, cond_scale 4; converted by scripts/t2mToClip.js. Raw .npy and generation log are kept in data/ai/.",
+    "license": "MoMask code is MIT; its HumanML3D training data derives from AMASS, which is licensed for non-commercial scientific research only. Research use only: do not ship in a commercial game until those terms are cleared.",
+    "limitations": ["AI-generated raw output: feet dip up to 0.27 studs below the floor", "4 s one-shot; the generated motion ends 0.5 s before the rest pose, which the converter adds as a settle key", "root offset up to 0.63 studs in the raw output"]
+  },
+  "R15VictoryAIGrounded": {
+    "action": "raise both arms then lower them",
+    "tags": ["arms-up", "raise-arms", "text-to-motion", "generated", "full-body", "one-shot", "grounded"],
+    "source": "R15VictoryAI with groundFeet (src/t2m.js): the pelvis is raised only at keys where a foot would dip below the floor. Generated by MoMask text-to-motion with the pretrained HumanML3D checkpoints; see R15VictoryAI for the prompt, seed and settings.",
+    "license": "Same as R15VictoryAI: derived from AMASS-based HumanML3D data, non-commercial scientific research only. Do not ship in a commercial game until cleared.",
+    "limitations": ["the pelvis is lifted by up to 0.27 studs at the keys where a foot sinks; that changes the body's height only there", "the lift is applied per key: a foot can still dip slightly between keys", "4 s one-shot that ends at the rest pose"]
+  },
+  "R15VictoryAI_s10109": {
+    "action": "raise both arms then lower them",
+    "tags": ["arms-up", "raise-arms", "text-to-motion", "generated", "full-body", "one-shot"],
+    "source": "MoMask text-to-motion (EricGuo5513/momask-codes) with the pretrained HumanML3D checkpoints, run on CPU: the same prompt as R15VictoryAI, seed 10109, 168 frames (8.4 s at 20 fps); converted by scripts/t2mToClip.js. Raw .npy is data/ai/R15VictoryAI_s10109.npy.",
+    "license": "MoMask code is MIT; its HumanML3D training data derives from AMASS, which is licensed for non-commercial scientific research only. Research use only: do not ship in a commercial game until those terms are cleared.",
+    "limitations": ["AI-generated output: a seed-selected sample, not a validated victory motion", "8.85 s one-shot clip; the generated motion is 8.4 s", "not yet verified in Roblox Studio"]
+  },
+  "R15VictoryAI_s10109Grounded": {
+    "action": "raise both arms then lower them",
+    "tags": ["arms-up", "raise-arms", "text-to-motion", "generated", "full-body", "one-shot", "grounded"],
+    "source": "R15VictoryAI_s10109 with groundFeet (src/t2m.js): the pelvis is raised only at keys where a foot would dip below the floor. See R15VictoryAI_s10109 for the prompt, seed and settings.",
+    "license": "Same as R15VictoryAI_s10109: derived from AMASS-based HumanML3D data, non-commercial scientific research only. Do not ship in a commercial game until cleared.",
+    "limitations": ["the pelvis is lifted only at keys where a foot sinks; a foot can still dip slightly between keys", "8.85 s one-shot clip; the generated motion is 8.4 s", "not yet verified in Roblox Studio"]
+  }
+}

@@ -1,0 +1,178 @@
+gen_t2m.py:40: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(vq_opt.checkpoints_dir, vq_opt.dataset_name, vq_opt.name, 'model', 'net_best_fid.tar'),
+C:\Users\azmrk\AnimHarnessML\venv\Lib\site-packages\torch\nn\modules\transformer.py:379: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+gen_t2m.py:87: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(res_opt.checkpoints_dir, res_opt.dataset_name, res_opt.name, 'model', 'net_best_fid.tar'),
+gen_t2m.py:59: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(model_opt.checkpoints_dir, model_opt.dataset_name, model_opt.name, 'model', which_model),
+gen_t2m.py:97: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(opt.checkpoints_dir, opt.dataset_name, 'length_estimator', 'model', 'finest.tar'),
+------------ Options -------------
+batch_size: 32
+checkpoints_dir: ./checkpoints
+cond_scale: 4
+dataset_name: t2m
+dropout: 0.2
+ext: t2m6c_victory_s10108
+ff_size: 1024
+force_mask: False
+gpu_id: -1
+gumbel_sample: False
+is_train: False
+latent_dim: 384
+mask_edit_section: None
+max_motion_length: 196
+motion_length: 0
+n_heads: 6
+n_layers: 8
+name: t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns
+num_batch: 2
+repeat_times: 1
+res_name: tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw
+seed: 10108
+source_motion: example_data/000612.npy
+temperature: 1.0
+text_path: 
+text_prompt: A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position.
+time_steps: 18
+topkr: 0.9
+unit_length: 4
+use_res_model: False
+vq_name: rvq_nq1_dc512_nc512
+which_epoch: latest
+-------------- End ----------------
+Reading ./checkpoints\t2m\t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns\opt.txt
+Reading ./checkpoints\t2m\rvq_nq6_dc512_nc512_noshare_qdp0.2\opt.txt
+Loading VQ Model rvq_nq6_dc512_nc512_noshare_qdp0.2 Completed!
+Reading ./checkpoints\t2m\tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw\opt.txt
+latent_dim: 384, ff_size: 1024, nlayers: 8, nheads: 6, dropout: 0.2
+Loading CLIP...
+Loading Residual Transformer tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw from epoch 440!
+latent_dim: 384, ff_size: 1024, nlayers: 8, nheads: 6, dropout: 0.2
+Loading CLIP...
+Loading Transformer t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns from epoch 464!
+Loading Length Estimator from epoch 11!
+Since no motion length are specified, we will use estimated motion lengthes!!
+-->Repeat 0
+---->Sample 0: A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position. 40
+GEN_SEED_10108 exit=0
+gen_t2m.py:40: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(vq_opt.checkpoints_dir, vq_opt.dataset_name, vq_opt.name, 'model', 'net_best_fid.tar'),
+C:\Users\azmrk\AnimHarnessML\venv\Lib\site-packages\torch\nn\modules\transformer.py:379: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+gen_t2m.py:87: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(res_opt.checkpoints_dir, res_opt.dataset_name, res_opt.name, 'model', 'net_best_fid.tar'),
+gen_t2m.py:59: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(model_opt.checkpoints_dir, model_opt.dataset_name, model_opt.name, 'model', which_model),
+gen_t2m.py:97: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(opt.checkpoints_dir, opt.dataset_name, 'length_estimator', 'model', 'finest.tar'),
+------------ Options -------------
+batch_size: 32
+checkpoints_dir: ./checkpoints
+cond_scale: 4
+dataset_name: t2m
+dropout: 0.2
+ext: t2m6c_victory_s10109
+ff_size: 1024
+force_mask: False
+gpu_id: -1
+gumbel_sample: False
+is_train: False
+latent_dim: 384
+mask_edit_section: None
+max_motion_length: 196
+motion_length: 0
+n_heads: 6
+n_layers: 8
+name: t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns
+num_batch: 2
+repeat_times: 1
+res_name: tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw
+seed: 10109
+source_motion: example_data/000612.npy
+temperature: 1.0
+text_path: 
+text_prompt: A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position.
+time_steps: 18
+topkr: 0.9
+unit_length: 4
+use_res_model: False
+vq_name: rvq_nq1_dc512_nc512
+which_epoch: latest
+-------------- End ----------------
+Reading ./checkpoints\t2m\t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns\opt.txt
+Reading ./checkpoints\t2m\rvq_nq6_dc512_nc512_noshare_qdp0.2\opt.txt
+Loading VQ Model rvq_nq6_dc512_nc512_noshare_qdp0.2 Completed!
+Reading ./checkpoints\t2m\tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw\opt.txt
+latent_dim: 384, ff_size: 1024, nlayers: 8, nheads: 6, dropout: 0.2
+Loading CLIP...
+Loading Residual Transformer tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw from epoch 440!
+latent_dim: 384, ff_size: 1024, nlayers: 8, nheads: 6, dropout: 0.2
+Loading CLIP...
+Loading Transformer t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns from epoch 464!
+Loading Length Estimator from epoch 11!
+Since no motion length are specified, we will use estimated motion lengthes!!
+-->Repeat 0
+---->Sample 0: A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position. 168
+GEN_SEED_10109 exit=0
+gen_t2m.py:40: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(vq_opt.checkpoints_dir, vq_opt.dataset_name, vq_opt.name, 'model', 'net_best_fid.tar'),
+C:\Users\azmrk\AnimHarnessML\venv\Lib\site-packages\torch\nn\modules\transformer.py:379: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+gen_t2m.py:87: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(res_opt.checkpoints_dir, res_opt.dataset_name, res_opt.name, 'model', 'net_best_fid.tar'),
+gen_t2m.py:59: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(model_opt.checkpoints_dir, model_opt.dataset_name, model_opt.name, 'model', which_model),
+gen_t2m.py:97: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(pjoin(opt.checkpoints_dir, opt.dataset_name, 'length_estimator', 'model', 'finest.tar'),
+------------ Options -------------
+batch_size: 32
+checkpoints_dir: ./checkpoints
+cond_scale: 4
+dataset_name: t2m
+dropout: 0.2
+ext: t2m6c_victory_s10110
+ff_size: 1024
+force_mask: False
+gpu_id: -1
+gumbel_sample: False
+is_train: False
+latent_dim: 384
+mask_edit_section: None
+max_motion_length: 196
+motion_length: 0
+n_heads: 6
+n_layers: 8
+name: t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns
+num_batch: 2
+repeat_times: 1
+res_name: tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw
+seed: 10110
+source_motion: example_data/000612.npy
+temperature: 1.0
+text_path: 
+text_prompt: A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position.
+time_steps: 18
+topkr: 0.9
+unit_length: 4
+use_res_model: False
+vq_name: rvq_nq1_dc512_nc512
+which_epoch: latest
+-------------- End ----------------
+Reading ./checkpoints\t2m\t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns\opt.txt
+Reading ./checkpoints\t2m\rvq_nq6_dc512_nc512_noshare_qdp0.2\opt.txt
+Loading VQ Model rvq_nq6_dc512_nc512_noshare_qdp0.2 Completed!
+Reading ./checkpoints\t2m\tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw\opt.txt
+latent_dim: 384, ff_size: 1024, nlayers: 8, nheads: 6, dropout: 0.2
+Loading CLIP...
+Loading Residual Transformer tres_nlayer8_ld384_ff1024_rvq6ns_cdp0.2_sw from epoch 440!
+latent_dim: 384, ff_size: 1024, nlayers: 8, nheads: 6, dropout: 0.2
+Loading CLIP...
+Loading Transformer t2m_nlayer8_nhead6_ld384_ff1024_cdp0.1_rvq6ns from epoch 464!
+Loading Length Estimator from epoch 11!
+Since no motion length are specified, we will use estimated motion lengthes!!
+-->Repeat 0
+---->Sample 0: A person raises both arms in a triumphant victory celebration, holds the pose confidently, then lowers their arms and returns to a relaxed standing position. 196
+GEN_SEED_10110 exit=0
+DONE

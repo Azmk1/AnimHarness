@@ -1,0 +1,133 @@
+{
+  "name": "RightHandWave",
+  "keyframes": [
+    {
+      "time": 0,
+      "pose": {}
+    },
+    {
+      "time": 0.5,
+      "pose": {
+        "RightShoulder": [
+          0,
+          0,
+          1.9
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.2
+        ],
+        "RightWrist": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.9,
+      "pose": {
+        "RightShoulder": [
+          0,
+          0,
+          1.9
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0.6
+        ],
+        "RightWrist": [
+          0.3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.2,
+      "pose": {
+        "RightShoulder": [
+          0,
+          0,
+          1.9
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.6
+        ],
+        "RightWrist": [
+          -0.3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.5,
+      "pose": {
+        "RightShoulder": [
+          0,
+          0,
+          1.9
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0.6
+        ],
+        "RightWrist": [
+          0.3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.8,
+      "pose": {
+        "RightShoulder": [
+          0,
+          0,
+          1.9
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.6
+        ],
+        "RightWrist": [
+          -0.3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 2.1,
+      "pose": {
+        "RightShoulder": [
+          0,
+          0,
+          1.9
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.2
+        ],
+        "RightWrist": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 2.6,
+      "pose": {}
+    }
+  ]
+}

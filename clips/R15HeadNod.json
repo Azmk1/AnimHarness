@@ -1,0 +1,40 @@
+{
+  "irVersion": 1,
+  "name": "R15HeadNod",
+  "rig": "R15",
+  "loop": false,
+  "keyframes": [
+    {
+      "time": 0,
+      "pose": {}
+    },
+    {
+      "time": 0.35,
+      "pose": {
+        "Neck": [
+          -0.3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.7,
+      "pose": {}
+    },
+    {
+      "time": 1.05,
+      "pose": {
+        "Neck": [
+          -0.55,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.4,
+      "pose": {}
+    }
+  ]
+}
