@@ -183,8 +183,18 @@ Status values: **done**, **partial**, **blocked**, **not started**.
 - **Licence:** unchanged. Research use only; the AMASS terms and the MoMask checkpoint terms still apply. See [data/ai/README.md](../data/ai/README.md).
 - **Recommendation:** keep MoMask as the generator for now (its one-arm source is a model issue, not a converter one). Verify the 10109 grounded clip in Studio before any judgement about whether it beats `R15VictoryCheer`. If the model keeps producing one-armed celebrations, test a stronger text-to-motion generator in a later phase.
 
+### Phase 6C.3 - seed 10109 in Studio, and the verdict (Day 17)
+
+- **Blocker cleared:** the 12,384-char packed transfer in `scripts/studioTransfer.js` (3 chunks + assemble) put the exact clip in Studio and read back identical to the manifest from `clips/R15VictoryAI_s10109Grounded.json`: 86 keyframes, 1290 poses, 0.000-8.850 s, sumR 3.1059, sumR2 360.8341, sumO 21.4199, min -1.4610, max 1.8375, and all 45 joint angles at the 4.5 s key. Same result on a second, independent transfer. `test/studioTransfer.test.js` locks the codec; the procedure is written up in [docs/INTEGRATIONS.md](INTEGRATIONS.md).
+- **Native playback:** normal-speed `track:Play()` reached 8.85 s, both hands -0.87 to 2.48 studs, no yaw, no root drift, ends at rest. Nothing about the clip is special-cased; it plays through the Animator like the authored clips.
+- **Visual verdict, by phase:** start 0.0 s (arms already out), one-armed lead at 1.0 s (right 2.40/X, left -1.77), wide V at 2.6 s, peak 3.4-4.5 s with both hands above the head but elbows bent ~90 degrees, hold 5.6 s sagging 0.5-0.6 studs, lowering 6.2 s, recovery 7.5-8.85 s with the hands still 1.2 studs off the body.
+- **Against `R15VictoryCheer`:** 10109 wins timing and joint articulation (8.85 s raise-hold-lower against 3.2 s, elbows and torso engaged), and loses readability, symmetry and hold (the cheer's straight symmetric arms-up is unmistakable). Recovery and foot planting are equal. **Seed 10109 is not better than the authored cheer.**
+- **Grounding:** raw lowest corner -0.240 studs at 85/85 posed keys; grounded 0.000 at every key, Studio min -0.0042 over 86 samples, foot drift <=0.165 studs, pelvis 0.103 studs of travel with key-to-key steps <=0.009 (no bounce). The shallower foot floats up to 0.031 studs, so 0.000 is contact for one foot, not both.
+- **Tests:** 77 total (new: `test/studioTransfer.test.js`), all passing, exit 0; `npm run build` exit 0.
+- **Licence:** unchanged. The AI clips stay research-only; nothing was pushed.
+
 ## Phase 6-9
-- **Status:** **6A done (Day 12), 6A.1 done (Day 13), 6B (calibration + retrieval) done (Day 14), 6C (first pretrained AI motion) first milestone done (Day 15), 6C.1 (visual validation) partial, 6C.2 (source diagnosis, seed 10109 candidate) done with its Studio check still open**; further motions (run, turn, jump, stairs) and the rest are **not started.** See the phase objectives in the original plan (licensed motion retrieval, autonomous critique, scene-aware interactions, production hardening).
+- **Status:** **6A done (Day 12), 6A.1 done (Day 13), 6B (calibration + retrieval) done (Day 14), 6C (first pretrained AI motion) first milestone done (Day 15), 6C.1 (visual validation) done for the original sample, 6C.2 (source diagnosis) done, 6C.3 (seed 10109 in Studio and the cheer comparison) done**; further motions (run, turn, jump, stairs) and the rest are **not started.** See the phase objectives in the original plan (licensed motion retrieval, autonomous critique, scene-aware interactions, production hardening).
 
 ## Day 2 result (actual)
 - Studio MCP: connected (Studio launched by me, test place `AnimHarnessTest.rbxlx`).

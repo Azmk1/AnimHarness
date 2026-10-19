@@ -19,8 +19,20 @@
 - **Seed 10109 (`R15VictoryAI_s10109.npy`, 168 frames, 8.4 s) was selected:** both wrists are above the head together from 3.2 to 5.8 s. The peak is 0.21 (left) and 0.28 (right) units above the head at 4.5 s. Clip: 5 degrees of yaw and 3 cm of travel; worst end-pose joint 29.5 degrees; worst gimbal angle 25 degrees; the grounded copy's lowest foot corner is 0.000 studs.
 - **Not done:** Studio playback and capture of `R15VictoryAI_s10109Grounded`. Its 53 KB store payload was too large to round-trip through the session.
 
+## Batch seeds 10108-10110 (selected: 10109)
+
+| Field | Value |
+| --- | --- |
+| Model / prompt | Same as above (MoMask text-to-motion, HumanML3D `t2m` checkpoints, same victory prompt) |
+| Seeds | 10108, 10109, 10110 from one run; `--gpu_id -1`, `cond_scale` 4, `time_steps` 18 |
+| Output | `R15VictoryAI_s10108.npy` .. `R15VictoryAI_s10110.npy`, 168 frames (8.4 s at 20 fps), 22 joints |
+| Selection | 10109: both wrists above the head together 3.2-5.8 s, peak 0.21 (left) / 0.28 (right) units at 4.5 s, 5 degrees of yaw, 3 cm of travel. 10110 rejected for about 123 degrees of yaw and a 1.1 m walk. |
+| Clips | `R15VictoryAI_s10109` (raw) and `R15VictoryAI_s10109Grounded` (`groundFeet`); 86 keyframes, 0.000-8.850 s |
+| Studio | Verified in Phase 6C.3: transferred in packed chunks, read back identical to the manifest, played natively for the full 8.85 s, and captured at eight phases. Verdict: worse than `R15VictoryCheer` on readability, symmetry and hold. |
+| Generation log | `R15VictoryAI_s10108-10110.gen.log` |
+
 ## Licence and restrictions
 
 - MoMask code: MIT (copyright 2023 Chuan Guo), checked in the repository's `LICENSE`.
 - HumanML3D repository: MIT (its `LICENSE`, checked this session). Its motion data derives from AMASS, whose [license](https://amass.is.tue.mpg.de/license.html) is for non-commercial scientific research (checked this session). The MoMask pretrained checkpoint terms are **not verified**.
-- Research use only. Do not ship `R15VictoryAI` or `R15VictoryAIGrounded` in a commercial game until those terms are cleared.
+- Research use only. Do not ship `R15VictoryAI`, `R15VictoryAIGrounded`, `R15VictoryAI_s10109` or `R15VictoryAI_s10109Grounded` in a commercial game until those terms are cleared. The clips and `.npy` files are already in git history, so a future public push needs an asset and history audit, not just a `.gitignore`.
