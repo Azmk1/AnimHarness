@@ -1,0 +1,492 @@
+{
+  "irVersion": 1,
+  "name": "R15SwordThrust",
+  "rig": "R15",
+  "loop": false,
+  "keyframes": [
+    {
+      "time": 0,
+      "pose": {},
+      "offset": {
+        "Root": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.22,
+      "pose": {
+        "Waist": [
+          -0.05,
+          -0.15,
+          0
+        ],
+        "Neck": [
+          0.02,
+          0.15,
+          0
+        ],
+        "RightShoulder": [
+          0.5,
+          0,
+          1.2
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.3
+        ],
+        "RightWrist": [
+          -0.8,
+          0,
+          0
+        ],
+        "LeftShoulder": [
+          0.5,
+          0,
+          -0.7
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          1.1
+        ],
+        "LeftHip": [
+          0.1,
+          0,
+          0
+        ],
+        "RightHip": [
+          -0.1,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.2,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.2,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.1,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.1,
+          0,
+          0
+        ]
+      },
+      "offset": {
+        "Root": [
+          0,
+          0.0445,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.6,
+      "pose": {
+        "Waist": [
+          -0.12,
+          -0.45,
+          0.05
+        ],
+        "Neck": [
+          0.1,
+          0.45,
+          0
+        ],
+        "RightShoulder": [
+          -0.4,
+          0,
+          1.3
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.7
+        ],
+        "RightWrist": [
+          -0.8,
+          0,
+          0
+        ],
+        "LeftShoulder": [
+          0.8,
+          0,
+          -0.9
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          1.3
+        ],
+        "LeftHip": [
+          0.15,
+          0,
+          0
+        ],
+        "RightHip": [
+          -0.2,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.25,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.35,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.1,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.15,
+          0,
+          0
+        ]
+      },
+      "offset": {
+        "Root": [
+          0,
+          0.0069,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.72,
+      "pose": {
+        "Waist": [
+          -0.13,
+          -0.47,
+          0.05
+        ],
+        "Neck": [
+          0.1,
+          0.47,
+          0
+        ],
+        "RightShoulder": [
+          -0.42,
+          0,
+          1.32
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.72
+        ],
+        "RightWrist": [
+          -0.82,
+          0,
+          0
+        ],
+        "LeftShoulder": [
+          0.82,
+          0,
+          -0.92
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          1.32
+        ],
+        "LeftHip": [
+          0.15,
+          0,
+          0
+        ],
+        "RightHip": [
+          -0.21,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.25,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.36,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.1,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.16,
+          0,
+          0
+        ]
+      },
+      "offset": {
+        "Root": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.84,
+      "pose": {
+        "Waist": [
+          0.05,
+          0.35,
+          0
+        ],
+        "Neck": [
+          0,
+          -0.3,
+          0
+        ],
+        "RightShoulder": [
+          1.55,
+          0,
+          0.6
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0.1
+        ],
+        "RightWrist": [
+          -1.45,
+          0,
+          0
+        ],
+        "LeftShoulder": [
+          -0.6,
+          0,
+          -1.1
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          0.4
+        ],
+        "LeftHip": [
+          -0.5,
+          0,
+          0
+        ],
+        "RightHip": [
+          0.55,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.25,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.35,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.5,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      "offset": {
+        "Root": [
+          0,
+          0.081,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1,
+      "pose": {
+        "Waist": [
+          0.04,
+          0.3,
+          0
+        ],
+        "Neck": [
+          0,
+          -0.3,
+          0
+        ],
+        "RightShoulder": [
+          1.5,
+          0,
+          0.62
+        ],
+        "RightElbow": [
+          0,
+          0,
+          0.14
+        ],
+        "RightWrist": [
+          -1.42,
+          0,
+          0
+        ],
+        "LeftShoulder": [
+          -0.6,
+          0,
+          -1.1
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          0.4
+        ],
+        "LeftHip": [
+          -0.5,
+          0,
+          0
+        ],
+        "RightHip": [
+          0.55,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.25,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.35,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.5,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      "offset": {
+        "Root": [
+          0,
+          0.081,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.2,
+      "pose": {
+        "Waist": [
+          -0.05,
+          -0.12,
+          0
+        ],
+        "Neck": [
+          0.02,
+          0.12,
+          0
+        ],
+        "RightShoulder": [
+          0.45,
+          0,
+          1.15
+        ],
+        "RightElbow": [
+          0,
+          0,
+          1.25
+        ],
+        "RightWrist": [
+          -0.75,
+          0,
+          0
+        ],
+        "LeftShoulder": [
+          0.45,
+          0,
+          -0.65
+        ],
+        "LeftElbow": [
+          0,
+          0,
+          1
+        ],
+        "LeftHip": [
+          0.08,
+          0,
+          0
+        ],
+        "RightHip": [
+          -0.08,
+          0,
+          0
+        ],
+        "LeftKnee": [
+          -0.18,
+          0,
+          0
+        ],
+        "RightKnee": [
+          -0.18,
+          0,
+          0
+        ],
+        "LeftAnkle": [
+          0.08,
+          0,
+          0
+        ],
+        "RightAnkle": [
+          0.08,
+          0,
+          0
+        ]
+      },
+      "offset": {
+        "Root": [
+          0,
+          0.0485,
+          0
+        ]
+      }
+    },
+    {
+      "time": 1.45,
+      "pose": {},
+      "offset": {
+        "Root": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

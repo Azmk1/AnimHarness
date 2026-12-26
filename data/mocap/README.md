@@ -3,7 +3,9 @@
 `cmu-02_01/` is trial `02_01` of the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/)
 (subject 02, walking): `02.asf` is the skeleton, `02_01.amc` the motion, 120 Hz, 343 frames.
 `cmu-02_02/` is the same subject's next trial (also labelled walk): the same `02.asf` skeleton plus
-`02_02.amc`, 120 Hz, 298 frames. Keep each pair in its own folder so
+`02_02.amc`, 120 Hz, 298 frames. `cmu-02_sword/` holds the physically-active `02_07`/`02_08`/`02_09`
+trials from the same subject (sword swings); only `02_09` is converted, by
+`node scripts/mocapSwordToClip.js`. Keep each pair in its own folder so
 `node scripts/mocapToClip.js data/mocap/cmu-02_01` (or `cmu-02_02`) finds it.
 
 Files are unchanged from http://mocap.cs.cmu.edu/subjects/02/ (verified byte-identical to upstream on

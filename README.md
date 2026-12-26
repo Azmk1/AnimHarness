@@ -12,7 +12,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for phases and status, and [docs/INTEGRAT
 ## Generate
 
 ```
-npm test      # 72 offline tests
+npm test      # 84 offline tests
 npm run build # writes out/<clip>.luau and out/<clip>.json for every clip
 npm run mcp   # start the stdio MCP server (see below)
 
@@ -23,6 +23,10 @@ node scripts/eclipseSync.js dump RightHandWave       # read a saved clip back as
 # Mocap: turn a CMU trial into a looping walk (the walk below ships in the repo)
 node scripts/mocapToClip.js data/mocap/cmu-02_01     # writes R15WalkMocap.json + R15WalkMocapClear.json
 node scripts/walkReport.js R15WalkMocap 20           # print Luau that samples the walk on the rig
+
+# Sword attack demo, in Play mode: the prop, then the clip
+#   run studio/sword.luau, then node scripts/studioStore.js R15SwordThrust
+#   load Workspace.AnimHarnessClips.R15SwordThrust on the rig's Animator and play
 ```
 
 ## MCP server (stdio)
@@ -113,7 +117,13 @@ The converter re-reads the two source files and rewrites both clips byte-identic
 
 ## AI-generated motion (Phase 6C, research)
 
-`R15VictoryAI` is the first clip produced by a pretrained model: MoMask text-to-motion (MIT code, HumanML3D checkpoints), run on CPU with seed 10107 from the prompt "A person raises both arms in a triumphant victory celebration...". `scripts/t2mToClip.js` converts the 22-joint output to Motion IR; `R15VictoryAIGrounded` lifts the pelvis where a foot would sink. Both are research-only: the HumanML3D data derives from AMASS, which is licensed for non-commercial research. Provenance and the generation log are in [data/ai/](data/ai/). In Studio the raw feet dip to -0.265 studs before grounding; the grounded clip's feet stay at the floor. The rest and peak poses are measured and captured against `R15VictoryCheer` (arms-down and arms-up agree with measurement); the intermediate phases are not yet compared, so the quality verdict is still open (see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)). Phase 6C.2 traced the asymmetry to MoMask, not the converter: the saved source is already asymmetric (at t≈0.8 s the right wrist is 0.33 units above the head and the left 0.27 below), and Studio shows the same split (2.61 and 0.43 studs). Seed 10109 was chosen from seeds 10108 to 10110 for both wrists rising together, and Phase 6C.3 finally played it in Studio: `scripts/studioTransfer.js` packs the clip's numbers into 12 KB of base64 chunks (a 52 KB Luau payload does not survive the round trip), the rebuilt sequence reads back identical to the manifest, and native playback runs the full 8.85 s with both hands above the head once. Visually it is a wide, elbow-bent double-biceps shape rather than a clean cheer: the right arm leads for the first ~2 s, the "hold" sags 0.5 studs, and the recovery leaves the hands 1.2 studs off the body. **It is not better than the authored `R15VictoryCheer`**, which is symmetric, straight-armed and returns exactly to rest. Tests: `npm test` 77/77 pass, exit 0; `npm run build` exit 0.
+`R15VictoryAI` is the first clip produced by a pretrained model: MoMask text-to-motion (MIT code, HumanML3D checkpoints), run on CPU with seed 10107 from the prompt "A person raises both arms in a triumphant victory celebration...". `scripts/t2mToClip.js` converts the 22-joint output to Motion IR; `R15VictoryAIGrounded` lifts the pelvis where a foot would sink. Both are research-only: the HumanML3D data derives from AMASS, which is licensed for non-commercial research. Provenance and the generation log are in [data/ai/](data/ai/). In Studio the raw feet dip to -0.265 studs before grounding; the grounded clip's feet stay at the floor. The rest and peak poses are measured and captured against `R15VictoryCheer` (arms-down and arms-up agree with measurement); the intermediate phases are not yet compared, so the quality verdict is still open (see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)). Phase 6C.2 traced the asymmetry to MoMask, not the converter: the saved source is already asymmetric (at t≈0.8 s the right wrist is 0.33 units above the head and the left 0.27 below), and Studio shows the same split (2.61 and 0.43 studs). Seed 10109 was chosen from seeds 10108 to 10110 for both wrists rising together, and Phase 6C.3 finally played it in Studio: `scripts/studioTransfer.js` packs the clip's numbers into 12 KB of base64 chunks (a 52 KB Luau payload does not survive the round trip), the rebuilt sequence reads back identical to the manifest, and native playback runs the full 8.85 s with both hands above the head once. Visually it is a wide, elbow-bent double-biceps shape rather than a clean cheer: the right arm leads for the first ~2 s, the "hold" sags 0.5 studs, and the recovery leaves the hands 1.2 studs off the body. **It is not better than the authored `R15VictoryCheer`**, which is symmetric, straight-armed and returns exactly to rest. Tests: `npm test` 77/77 pass at that phase (82 now), exit 0; `npm run build` exit 0.
+
+## Victory acceptance gate (Phase 6D)
+
+`node scripts/victoryCheck.js <clip.json>` implements the small deterministic gate used before a candidate earns Studio time: 2.5-6 s, relaxed start, both hands above the calibrated head top (2.25 studs) together for 0.4 s, a stable 0.4 s window inside the above-head run that moves at most 0.35 studs, yaw at most 0.6 rad, travel at most 0.8 studs, no foot below -0.02 studs and no Euler gimbal beyond 1.3 rad. It is a rejection gate, not a quality score. `R15VictoryCheer` and `R15KimodoCelebrationGrounded` pass; the 8.85 s MoMask candidate is rejected on duration and on having no stable peak.
+
+Kimodo text encoding now runs for real. With the gated Llama 3 access approved, the 8B LLM2Vec encoder was loaded on CPU in 8-bit, because the bf16 weights alone are 14.96 GiB against 15.826 GiB of physical RAM, leaving under 0.87 GiB for Windows and activations. The full run used 8.127 GiB peak, dropped free RAM to 0.217 GiB, grew swap to 4.32 GiB and still exited 0 in 290 s; the 4-bit and 8-bit embeddings differ, so neither is proven equivalent to full precision. The resulting 5 s SOMA motion passes the source checks (hands above the head together for 1.93 s, a 1.83 s stable peak, 0.082 m travel, 6.2 deg yaw, feet at -0.002 m) and converts to `R15KimodoCelebrationGrounded`, which passes the gate. It was imported into Studio and frozen: 77 keys / 1155 poses read back identical, hands 5.70/5.67 studs against a 4.74 head at t=2.0, back to rest by t=3.0; native playback ended after 6.01 s with the hands back at 2.33. Studio screenshot capture timed out, so the visual verdict is still open. This is one generated clip and **not** a supported Kimodo backend. Details and the measured memory table are in [data/ai/README.md](data/ai/README.md).
 
 ## Play in Studio (verified on a test rig)
 

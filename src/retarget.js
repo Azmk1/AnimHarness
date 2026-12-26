@@ -37,6 +37,7 @@ const LEFT_PIVOTS = {
   // Foot points forward from the ankle to the front face of the foot part (half of its 1.0 depth).
   Toe: [-0.5, -3.0364, -0.5005],
 };
+export const R15_LEFT_PIVOTS = LEFT_PIVOTS;
 const mirrored = (p) => [-p[0], p[1], p[2]];
 const side = (s, part) => (s === "Left" ? LEFT_PIVOTS[part] : mirrored(LEFT_PIVOTS[part]));
 

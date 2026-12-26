@@ -5,7 +5,7 @@
 // Positions carry no twist, so hand orientation and the spine's twist around its own axis are not in
 // the data and stay at zero; the source's clavicle has no R15 joint and folds into the shoulder.
 import { IR_VERSION } from "./motion.js";
-import { cross3, eulerFromMatrix, length3, mul3, normalize3, rotationFromTo, sub3, transpose3 } from "./mocap.js";
+import { apply3, cross3, eulerFromMatrix, length3, mul3, normalize3, rotationFromTo, sub3, transpose3 } from "./mocap.js";
 import { PARENT, R15_LIMB_REST, footLowest, hipToAnkle, mirrorMatrix, mirrorVector } from "./retarget.js";
 
 // HumanML3D joint order (SMPL body without hands). The R15 joints these feed are the 15 of Motion IR.
@@ -124,7 +124,11 @@ export function t2mToClip(frames, { name = "R15VictoryAI", fps = 20, keyStep = 2
     pose.Neck = eulerFromMatrix(mul3(transpose3(absolute.Waist), absolute.Neck));
     for (const [joint, from, to] of DIRECTIONS) {
       absolute[joint] = rotationFromTo(R15_LIMB_REST[joint], mirrorVector(normalize3(sub3(frame[to], frame[from]))));
-      pose[joint] = eulerFromMatrix(mul3(transpose3(absolute[PARENT[joint]]), absolute[joint]));
+      const local = mul3(transpose3(absolute[PARENT[joint]]), absolute[joint]);
+      // Positions say nothing about roll along a bone. On the hinge joints the leftover roll only
+      // piles up as twist and hits Euler gimbal lock, so keep the swing that sets the bone direction.
+      const hinge = joint.endsWith("Elbow") || joint.endsWith("Knee");
+      pose[joint] = eulerFromMatrix(hinge ? rotationFromTo(R15_LIMB_REST[joint], apply3(local, R15_LIMB_REST[joint])) : local);
     }
     const moved = sub3(frame[J.hips], ref[J.hips]);
     return { pose, offset: { Root: mirrorVector(moved).map((v) => round(v * scale)) } };
